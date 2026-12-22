@@ -1,1 +1,74 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OMOM LOGISTICS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#111}
+header{background:#101b2b;color:white;padding:22px 18px}
+.logo{font-size:25px;font-weight:800}
+.logo span{color:#16a34a}
+header p{margin:7px 0 0;color:#ddd}
+main{max-width:520px;margin:auto;padding:18px}
+.card{background:white;padding:20px;border-radius:16px;margin-bottom:16px;box-shadow:0 3px 12px #0000000d}
+h2{margin-top:0}
+label{display:block;font-weight:bold;margin:14px 0 7px}
+input{width:100%;padding:14px;border:1px solid #ccc;border-radius:9px;font-size:16px}
+button{border:0;border-radius:9px;padding:14px;background:#16a34a;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+button:active{opacity:.8}
+.choice{display:flex;gap:10px;margin:12px 0}
+.choice button{flex:1;background:#eaf7ee;color:#111;border:2px solid transparent}
+.choice button.active{border-color:#16a34a;background:#dcfce7}
+.primary{width:100%;margin-top:15px}
+.note{font-size:13px;color:#666;line-height:1.5}
+#message{margin-top:14px;font-weight:bold;color:#16803c}
+footer{text-align:center;color:#666;padding:20px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">OMOM <span>LOGISTICS</span></div>
+<p>Moving Kenya Forward 🇰🇪</p>
+</header>
+<main>
+<section class="card">
+<h2>Where are you going?</h2>
+<label>Pickup location</label>
+<input id="pickup" placeholder="Enter pickup location">
+<label>Destination</label>
+<input id="destination" placeholder="Where to?">
+<label>Choose your ride</label>
+<div class="choice">
+<button class="active" id="boda" onclick="choose('boda')">🏍️ Boda</button>
+<button id="car" onclick="choose('car')">🚗 Car</button>
+</div>
+<button class="primary" onclick="requestRide()">Request a ride</button>
+<div id="message"></div>
+<p class="note">Prototype fares are estimates only. Real driver matching and payments will be added later.</p>
+</section>
+<section class="card">
+<h2>For drivers</h2>
+<p>Driver services are coming soon.</p>
+</section>
+</main>
+<footer>OMOM LOGISTICS © 2026</footer>
+<script>
+let ride="boda";
+function choose(type){
+ride=type;
+document.getElementById("boda").classList.toggle("active",type==="boda");
+document.getElementById("car").classList.toggle("active",type==="car");
+}
+function requestRide(){
+let p=document.getElementById("pickup").value.trim();
+let d=document.getElementById("destination").value.trim();
+let m=document.getElementById("message");
+if(!p||!d){m.textContent="Please enter pickup and destination.";return;}
+m.textContent="Your "+(ride==="boda"?"Boda":"Car")+" request is ready. Driver matching will be connected next!";
+}
+</script>
+</body>
+</html>
